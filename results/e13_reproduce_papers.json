@@ -1,0 +1,208 @@
+{
+  "real_rows_per_class": {
+    "Normal": 340066,
+    "Blackhole": 10049,
+    "Flooding": 3312,
+    "Grayhole": 14596,
+    "TDMA": 6638
+  },
+  "T24_Talukder_2024": {
+    "published_accuracy_multiclass": 0.9992,
+    "their_protocol_3_of_10_folds": [
+      {
+        "accuracy_all_test_rows": 0.9991,
+        "share_of_test_rows_synthetic": 0.7813,
+        "accuracy_synthetic_test_rows": 0.9998,
+        "accuracy_real_test_rows": 0.9969
+      },
+      {
+        "accuracy_all_test_rows": 0.9992,
+        "share_of_test_rows_synthetic": 0.7801,
+        "accuracy_synthetic_test_rows": 0.9997,
+        "accuracy_real_test_rows": 0.9975
+      },
+      {
+        "accuracy_all_test_rows": 0.9992,
+        "share_of_test_rows_synthetic": 0.779,
+        "accuracy_synthetic_test_rows": 0.9997,
+        "accuracy_real_test_rows": 0.9971
+      }
+    ],
+    "share_synthetic_per_class_after_balancing": {
+      "Normal": 0.0,
+      "Blackhole": 0.9704,
+      "Flooding": 0.9903,
+      "Grayhole": 0.9571,
+      "TDMA": 0.9805
+    },
+    "corrected_protocol": {
+      "honest": {
+        "accuracy": 0.9954,
+        "macro_f1": 0.9708,
+        "attack_recall": 0.9866,
+        "false_alarm_rate": 0.0027
+      },
+      "realistic_lie": {
+        "accuracy": 0.9185,
+        "macro_f1": 0.3222,
+        "attack_recall": 0.3584,
+        "false_alarm_rate": 0.0027
+      },
+      "pca_components": null
+    }
+  },
+  "T25_Talukder_2025": {
+    "published_accuracy": 0.9994,
+    "balancer_used": "KMeansSMOTE(cluster_balance_threshold=0.01)",
+    "pca_components_kept": 7,
+    "their_protocol_2_of_5_folds": [
+      {
+        "accuracy_all_test_rows": 0.999,
+        "share_of_test_rows_synthetic": 0.7807,
+        "accuracy_synthetic_test_rows": 1.0,
+        "accuracy_real_test_rows": 0.9954
+      },
+      {
+        "accuracy_all_test_rows": 0.9989,
+        "share_of_test_rows_synthetic": 0.7798,
+        "accuracy_synthetic_test_rows": 1.0,
+        "accuracy_real_test_rows": 0.9952
+      }
+    ],
+    "share_synthetic_per_class_after_balancing": {
+      "Normal": 0.0,
+      "Blackhole": 0.9705,
+      "Flooding": 0.9903,
+      "Grayhole": 0.9571,
+      "TDMA": 0.9805
+    },
+    "corrected_protocol": {
+      "honest": {
+        "accuracy": 0.9936,
+        "macro_f1": 0.9651,
+        "attack_recall": 0.974,
+        "false_alarm_rate": 0.0032
+      },
+      "realistic_lie": {
+        "accuracy": 0.9198,
+        "macro_f1": 0.3378,
+        "attack_recall": 0.365,
+        "false_alarm_rate": 0.0032
+      },
+      "pca_components": 6
+    }
+  },
+  "P25_Pandey_2025": {
+    "published_accuracy_initial_then_tuned": [
+      0.9942,
+      0.9967
+    ],
+    "their_protocol_grid": [
+      {
+        "n_estimators": 50,
+        "max_depth": 10,
+        "accuracy": 0.9947,
+        "weighted_precision": 0.9948
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": 20,
+        "accuracy": 0.997,
+        "weighted_precision": 0.997
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": null,
+        "accuracy": 0.9971,
+        "weighted_precision": 0.9972
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 10,
+        "accuracy": 0.9946,
+        "weighted_precision": 0.9947
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "accuracy": 0.9969,
+        "weighted_precision": 0.997
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": null,
+        "accuracy": 0.9971,
+        "weighted_precision": 0.9971
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "accuracy": 0.9946,
+        "weighted_precision": 0.9946
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 20,
+        "accuracy": 0.997,
+        "weighted_precision": 0.997
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "accuracy": 0.9971,
+        "weighted_precision": 0.9971
+      }
+    ],
+    "best_by_precision": {
+      "n_estimators": 50,
+      "max_depth": null,
+      "accuracy": 0.9971,
+      "weighted_precision": 0.9972
+    },
+    "unseen_node_numbers_20_of_100": {
+      "with_id_time_who_CH": {
+        "accuracy": 0.997,
+        "macro_f1": 0.9667,
+        "attack_recall": 0.9749,
+        "false_alarm_rate": 0.0012
+      },
+      "without_identity": {
+        "accuracy": 0.9957,
+        "macro_f1": 0.9517,
+        "attack_recall": 0.9733,
+        "false_alarm_rate": 0.0021
+      }
+    },
+    "corrected_protocol": {
+      "honest": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9734,
+        "attack_recall": 0.9809,
+        "false_alarm_rate": 0.0015
+      },
+      "realistic_lie": {
+        "accuracy": 0.9148,
+        "macro_f1": 0.2931,
+        "attack_recall": 0.1661,
+        "false_alarm_rate": 0.0015
+      },
+      "pca_components": null
+    }
+  },
+  "A26_Angurala_2026": {
+    "published_accuracy": 0.98,
+    "honest": {
+      "accuracy": 0.9954,
+      "macro_f1": 0.9706,
+      "attack_recall": 0.987,
+      "false_alarm_rate": 0.0027
+    },
+    "realistic_lie": {
+      "accuracy": 0.9243,
+      "macro_f1": 0.3557,
+      "attack_recall": 0.4576,
+      "false_alarm_rate": 0.0027
+    },
+    "note": "approximation: equal weights, no RSSI column in WSN-DS, ADV_S as 'advertisement packets sent out'"
+  }
+}

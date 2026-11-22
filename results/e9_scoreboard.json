@@ -1,0 +1,36 @@
+{
+  "metric": "attack recall (share of real attacks caught)",
+  "survives_if": ">= 0.50",
+  "scores": {
+    "old_15_columns": {
+      "1_honest_random_split": 0.9808,
+      "2_lie_copy_honest_CH": 0.1663,
+      "3_lie_copy_average_row": 0.0,
+      "4_time_split": 0.9706,
+      "5_unseen_attack_mean": 0.3931,
+      "5_unseen_attack_per_class": {
+        "Blackhole": 0.9497,
+        "Flooding": 0.0006,
+        "Grayhole": 0.3948,
+        "TDMA": 0.2273
+      }
+    },
+    "ours_9_observed": {
+      "1_honest_random_split": 0.9167,
+      "2_lie_copy_honest_CH": 0.9167,
+      "3_lie_copy_average_row": 0.9167,
+      "4_time_split": 0.8851,
+      "5_unseen_attack_mean": 0.49,
+      "5_unseen_attack_per_class": {
+        "Blackhole": 0.8527,
+        "Flooding": 0.3738,
+        "Grayhole": 0.4635,
+        "TDMA": 0.2698
+      }
+    }
+  },
+  "survived": {
+    "old_15_columns": 2,
+    "ours_9_observed": 4
+  }
+}

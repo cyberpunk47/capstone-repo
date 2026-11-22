@@ -1,0 +1,115 @@
+{
+  "note": "Evaluated on CLUSTER-HEAD rows only. A blackhole or grayhole node only misbehaves while it is acting as cluster head; in the rounds where it is an ordinary member it behaves normally and is correctly indistinguishable.",
+  "A  NO CRYPTO - malicious CH rewrites member reports": {
+    "cluster_head_rows": 482,
+    "attack_rows": 106,
+    "feature_sets": {
+      "self-reported only (what the literature uses)": {
+        "attack_recall": 0.5,
+        "macro_f1": 0.8003,
+        "fpr": 0.0
+      },
+      "self + observer-side": {
+        "attack_recall": 0.5312,
+        "macro_f1": 0.8158,
+        "fpr": 0.0
+      },
+      "self + observer + consistency": {
+        "attack_recall": 0.6875,
+        "macro_f1": 0.8766,
+        "fpr": 0.0088
+      },
+      "consistency only": {
+        "attack_recall": 0.875,
+        "macro_f1": 0.958,
+        "fpr": 0.0
+      }
+    },
+    "per_class_recall_full": {
+      "blackhole": 1.0,
+      "flooding": 0.2,
+      "grayhole": 0.8571,
+      "normal": 1.0,
+      "tdma": 1.0
+    }
+  },
+  "B  WITH MAC  - CH can only suppress, never rewrite": {
+    "cluster_head_rows": 428,
+    "attack_rows": 111,
+    "feature_sets": {
+      "self-reported only (what the literature uses)": {
+        "attack_recall": 0.6667,
+        "macro_f1": 0.8352,
+        "fpr": 0.0417
+      },
+      "self + observer-side": {
+        "attack_recall": 0.6667,
+        "macro_f1": 0.8443,
+        "fpr": 0.0312
+      },
+      "self + observer + consistency": {
+        "attack_recall": 0.8788,
+        "macro_f1": 0.9575,
+        "fpr": 0.0
+      },
+      "consistency only": {
+        "attack_recall": 0.8788,
+        "macro_f1": 0.9575,
+        "fpr": 0.0
+      }
+    },
+    "per_class_recall_full": {
+      "blackhole": 1.0,
+      "flooding": 0.2,
+      "grayhole": 0.7143,
+      "normal": 0.9896,
+      "tdma": 1.0
+    }
+  },
+  "GRAYHOLE_ONLY_does_the_MAC_matter": {
+    "A_no_crypto": {
+      "grayhole_recall": 0.8571,
+      "fpr": 0.0,
+      "top_features": [
+        [
+          "delta_claim_vs_delivered",
+          0.3841
+        ],
+        [
+          "self_data_s",
+          0.1665
+        ],
+        [
+          "obs_data_r",
+          0.1632
+        ],
+        [
+          "self_energy_spent",
+          0.1625
+        ]
+      ]
+    },
+    "B_with_mac": {
+      "grayhole_recall": 1.0,
+      "fpr": 0.0,
+      "top_features": [
+        [
+          "suppression_count",
+          0.4153
+        ],
+        [
+          "delta_claim_vs_delivered",
+          0.2187
+        ],
+        [
+          "self_data_s",
+          0.1451
+        ],
+        [
+          "obs_data_r",
+          0.1343
+        ]
+      ]
+    }
+  }
+}

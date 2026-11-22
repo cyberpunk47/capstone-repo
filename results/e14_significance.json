@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "n_attack_test_rows": 10379,
+  "n_normal_test_rows": 102020,
+  "bootstrap_resamples": 1000,
+  "recall": {
+    "STD-RF": {
+      "HON": {
+        "value": 0.9808,
+        "ci95": [
+          0.978,
+          0.9834
+        ]
+      },
+      "LIE-R": {
+        "value": 0.1663,
+        "ci95": [
+          0.1588,
+          0.1736
+        ]
+      }
+    },
+    "OBS-RF": {
+      "HON": {
+        "value": 0.9167,
+        "ci95": [
+          0.9113,
+          0.9219
+        ]
+      },
+      "LIE-R": {
+        "value": 0.9167,
+        "ci95": [
+          0.9113,
+          0.9219
+        ]
+      }
+    }
+  },
+  "false_alarm_rate": {
+    "STD-RF": {
+      "value": 0.0015,
+      "ci95": [
+        0.0013,
+        0.0017
+      ]
+    },
+    "OBS-RF": {
+      "value": 0.009,
+      "ci95": [
+        0.0084,
+        0.0096
+      ]
+    }
+  },
+  "difference_OBS_minus_STD": {
+    "HON": {
+      "value": -0.0642,
+      "ci95": [
+        -0.0693,
+        -0.0591
+      ]
+    },
+    "LIE-R": {
+      "value": 0.7504,
+      "ci95": [
+        0.7414,
+        0.7591
+      ]
+    }
+  },
+  "mcnemar": {
+    "HON": {
+      "old_caught_ours_missed": 701,
+      "ours_caught_old_missed": 35,
+      "p_value": 5.43e-162,
+      "significant_at_0.05": true
+    },
+    "LIE-R": {
+      "old_caught_ours_missed": 192,
+      "ours_caught_old_missed": 7980,
+      "p_value": 0.0,
+      "significant_at_0.05": true
+    }
+  }
+}

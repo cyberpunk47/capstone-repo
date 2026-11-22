@@ -1,0 +1,351 @@
+{
+  "idea": "The AI's job is not to classify attacks. It is to predict honest behaviour so well that the unexplained remainder is tiny. The attacker can only hide inside the unexplained part, so prediction quality converts directly into a security bound.",
+  "model": "GradientBoostingRegressor on cluster size, distance, hour, link quality",
+  "model_r2_on_held_out_honest_traffic": 0.908,
+  "false_alarm_budget": 0.01,
+  "results": [
+    {
+      "detector": "A  crude ratio (no model)",
+      "tau": 0.19949,
+      "theft_ceiling_pct": 9.0
+    },
+    {
+      "detector": "B  AI predicts honest loss, alarms on residual",
+      "tau": 0.02825,
+      "theft_ceiling_pct": 3.0
+    }
+  ],
+  "improvement": "9.0% -> 3.0% (3.0x smaller hiding room)",
+  "curve_crude": [
+    {
+      "theft_pct": 0.0,
+      "detected_pct": 1.0
+    },
+    {
+      "theft_pct": 0.5,
+      "detected_pct": 1.2
+    },
+    {
+      "theft_pct": 1.0,
+      "detected_pct": 2.4
+    },
+    {
+      "theft_pct": 1.5,
+      "detected_pct": 3.4
+    },
+    {
+      "theft_pct": 2.0,
+      "detected_pct": 4.4
+    },
+    {
+      "theft_pct": 2.5,
+      "detected_pct": 6.2
+    },
+    {
+      "theft_pct": 3.0,
+      "detected_pct": 7.9
+    },
+    {
+      "theft_pct": 3.5,
+      "detected_pct": 10.8
+    },
+    {
+      "theft_pct": 4.0,
+      "detected_pct": 14.7
+    },
+    {
+      "theft_pct": 4.5,
+      "detected_pct": 15.6
+    },
+    {
+      "theft_pct": 5.0,
+      "detected_pct": 19.1
+    },
+    {
+      "theft_pct": 5.5,
+      "detected_pct": 23.3
+    },
+    {
+      "theft_pct": 6.0,
+      "detected_pct": 26.2
+    },
+    {
+      "theft_pct": 6.5,
+      "detected_pct": 28.2
+    },
+    {
+      "theft_pct": 7.0,
+      "detected_pct": 32.5
+    },
+    {
+      "theft_pct": 7.5,
+      "detected_pct": 35.0
+    },
+    {
+      "theft_pct": 8.0,
+      "detected_pct": 40.0
+    },
+    {
+      "theft_pct": 8.5,
+      "detected_pct": 43.5
+    },
+    {
+      "theft_pct": 9.0,
+      "detected_pct": 48.0
+    },
+    {
+      "theft_pct": 9.5,
+      "detected_pct": 53.0
+    },
+    {
+      "theft_pct": 10.0,
+      "detected_pct": 55.5
+    },
+    {
+      "theft_pct": 10.5,
+      "detected_pct": 59.1
+    },
+    {
+      "theft_pct": 11.0,
+      "detected_pct": 64.7
+    },
+    {
+      "theft_pct": 11.5,
+      "detected_pct": 67.6
+    },
+    {
+      "theft_pct": 12.0,
+      "detected_pct": 71.2
+    },
+    {
+      "theft_pct": 12.5,
+      "detected_pct": 74.7
+    },
+    {
+      "theft_pct": 13.0,
+      "detected_pct": 79.9
+    },
+    {
+      "theft_pct": 13.5,
+      "detected_pct": 82.8
+    },
+    {
+      "theft_pct": 14.0,
+      "detected_pct": 86.6
+    },
+    {
+      "theft_pct": 14.5,
+      "detected_pct": 89.6
+    },
+    {
+      "theft_pct": 15.0,
+      "detected_pct": 93.1
+    },
+    {
+      "theft_pct": 15.5,
+      "detected_pct": 95.6
+    },
+    {
+      "theft_pct": 16.0,
+      "detected_pct": 97.0
+    },
+    {
+      "theft_pct": 16.5,
+      "detected_pct": 98.3
+    },
+    {
+      "theft_pct": 17.0,
+      "detected_pct": 98.9
+    },
+    {
+      "theft_pct": 17.5,
+      "detected_pct": 99.6
+    },
+    {
+      "theft_pct": 18.0,
+      "detected_pct": 99.8
+    },
+    {
+      "theft_pct": 18.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 19.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 19.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 20.0,
+      "detected_pct": 100.0
+    }
+  ],
+  "curve_ai": [
+    {
+      "theft_pct": 0.0,
+      "detected_pct": 1.0
+    },
+    {
+      "theft_pct": 0.5,
+      "detected_pct": 2.1
+    },
+    {
+      "theft_pct": 1.0,
+      "detected_pct": 5.6
+    },
+    {
+      "theft_pct": 1.5,
+      "detected_pct": 10.1
+    },
+    {
+      "theft_pct": 2.0,
+      "detected_pct": 17.5
+    },
+    {
+      "theft_pct": 2.5,
+      "detected_pct": 32.6
+    },
+    {
+      "theft_pct": 3.0,
+      "detected_pct": 43.3
+    },
+    {
+      "theft_pct": 3.5,
+      "detected_pct": 59.0
+    },
+    {
+      "theft_pct": 4.0,
+      "detected_pct": 71.8
+    },
+    {
+      "theft_pct": 4.5,
+      "detected_pct": 81.9
+    },
+    {
+      "theft_pct": 5.0,
+      "detected_pct": 90.8
+    },
+    {
+      "theft_pct": 5.5,
+      "detected_pct": 95.9
+    },
+    {
+      "theft_pct": 6.0,
+      "detected_pct": 98.5
+    },
+    {
+      "theft_pct": 6.5,
+      "detected_pct": 99.6
+    },
+    {
+      "theft_pct": 7.0,
+      "detected_pct": 99.8
+    },
+    {
+      "theft_pct": 7.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 8.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 8.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 9.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 9.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 10.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 10.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 11.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 11.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 12.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 12.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 13.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 13.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 14.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 14.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 15.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 15.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 16.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 16.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 17.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 17.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 18.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 18.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 19.0,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 19.5,
+      "detected_pct": 100.0
+    },
+    {
+      "theft_pct": 20.0,
+      "detected_pct": 100.0
+    }
+  ]
+}

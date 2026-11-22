@@ -1,0 +1,115 @@
+{
+  "seeds": [
+    42,
+    7,
+    101,
+    123
+  ],
+  "metric": "attack recall on the test set",
+  "results": {
+    "standard": {
+      "honest": [
+        0.9808,
+        0.9809,
+        0.9811,
+        0.9805
+      ],
+      "copy_honest_CH": [
+        0.1663,
+        0.1555,
+        0.21,
+        0.2053
+      ],
+      "copy_average_row": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "balanced": {
+      "honest": [
+        0.9884,
+        0.9877,
+        0.9881,
+        0.9877
+      ],
+      "copy_honest_CH": [
+        0.4145,
+        0.3551,
+        0.3726,
+        0.3549
+      ],
+      "copy_average_row": [
+        0.0,
+        0.3015,
+        0.0007,
+        0.5902
+      ]
+    },
+    "observed": {
+      "honest": [
+        0.9167,
+        0.9248,
+        0.9182,
+        0.9191
+      ],
+      "copy_honest_CH": [
+        0.9167,
+        0.9248,
+        0.9182,
+        0.9191
+      ],
+      "copy_average_row": [
+        0.9167,
+        0.9248,
+        0.9182,
+        0.9191
+      ]
+    }
+  },
+  "range": {
+    "standard": {
+      "honest": [
+        0.9805,
+        0.9811
+      ],
+      "copy_honest_CH": [
+        0.1555,
+        0.21
+      ],
+      "copy_average_row": [
+        0.0,
+        0.0
+      ]
+    },
+    "balanced": {
+      "honest": [
+        0.9877,
+        0.9884
+      ],
+      "copy_honest_CH": [
+        0.3549,
+        0.4145
+      ],
+      "copy_average_row": [
+        0.0,
+        0.5902
+      ]
+    },
+    "observed": {
+      "honest": [
+        0.9167,
+        0.9248
+      ],
+      "copy_honest_CH": [
+        0.9167,
+        0.9248
+      ],
+      "copy_average_row": [
+        0.9167,
+        0.9248
+      ]
+    }
+  }
+}

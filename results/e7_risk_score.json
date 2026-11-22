@@ -1,0 +1,12 @@
+{
+  "old_max_probability": {
+    "auc": 0.402,
+    "normal_rows_marked_critical": 0.9985,
+    "attacks_marked_critical": 0.9748
+  },
+  "fixed_one_minus_P_normal": {
+    "auc": 0.9959,
+    "normal_rows_marked_critical": 0.001,
+    "attacks_marked_critical": 0.9723
+  }
+}

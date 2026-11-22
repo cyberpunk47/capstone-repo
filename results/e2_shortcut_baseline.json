@@ -1,0 +1,38 @@
+{
+  "share_of_rows_that_are_cluster_heads": {
+    "0": 0.0271,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.9363
+  },
+  "rule_flag_every_cluster_head": {
+    "recall": 0.9889,
+    "precision": 0.7892,
+    "false_alarm_rate": 0.0269
+  },
+  "observed_model": {
+    "recall": 0.9167,
+    "precision": 0.9117,
+    "false_alarm_rate": 0.009
+  },
+  "observed_model_without_Is_CH": {
+    "recall": 0.9154,
+    "precision": 0.9094,
+    "false_alarm_rate": 0.0093
+  },
+  "CH_rows_only": {
+    "n_test": 13012,
+    "attack_share": 0.788,
+    "standard_model": {
+      "recall": 0.994,
+      "precision": 0.9846,
+      "false_alarm_rate": 0.0576
+    },
+    "observed_model": {
+      "recall": 0.9384,
+      "precision": 0.9086,
+      "false_alarm_rate": 0.3507
+    }
+  }
+}

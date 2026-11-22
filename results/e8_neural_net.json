@@ -1,0 +1,66 @@
+{
+  "model": "MLP (64, 32), scaled inputs, early stopping, max 120 epochs",
+  "summary": {
+    "WSN-DS standard, honest -> lying CH": "0.98 -> 0.38-0.58",
+    "WSN-DS observed-only, honest -> lying CH": "0.86-0.87 -> 0.86-0.87",
+    "WSN-BFSF Blackhole recall, random split -> unseen nodes -> unseen, no IDs": "0.46 -> 0.33 -> 0.00"
+  },
+  "seeds": [
+    42,
+    7,
+    101
+  ],
+  "wsnds": {
+    "standard_15_columns": {
+      "honest": [
+        0.9813,
+        0.9844
+      ],
+      "copy_honest_CH": [
+        0.3804,
+        0.5799
+      ]
+    },
+    "observed_9_columns": {
+      "honest": [
+        0.8628,
+        0.8718
+      ],
+      "copy_honest_CH": [
+        0.8628,
+        0.8718
+      ]
+    }
+  },
+  "wsnds_per_seed": {
+    "standard_15_columns": {
+      "honest": [
+        0.9844,
+        0.9837,
+        0.9813
+      ],
+      "copy_honest_CH": [
+        0.5799,
+        0.3804,
+        0.4602
+      ]
+    },
+    "observed_9_columns": {
+      "honest": [
+        0.8628,
+        0.8718,
+        0.8629
+      ],
+      "copy_honest_CH": [
+        0.8628,
+        0.8718,
+        0.8629
+      ]
+    }
+  },
+  "wsnbfsf_blackhole_recall": {
+    "random_split_all_columns": 0.4567,
+    "unseen_nodes_all_columns": 0.3301,
+    "unseen_nodes_no_id": 0.0
+  }
+}

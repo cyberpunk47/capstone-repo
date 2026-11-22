@@ -1,0 +1,190 @@
+{
+  "dataset": {
+    "rows": 374661,
+    "class_counts": {
+      "Normal": 340066,
+      "Grayhole": 14596,
+      "Blackhole": 10049,
+      "TDMA": 6638,
+      "Flooding": 3312
+    }
+  },
+  "E4_leave_one_attack_out": [
+    {
+      "held_out_attack": "Blackhole",
+      "supervised_recall_on_unseen": 0.9497,
+      "isolation_forest_recall_on_unseen": 0.9998
+    },
+    {
+      "held_out_attack": "Flooding",
+      "supervised_recall_on_unseen": 0.0006,
+      "isolation_forest_recall_on_unseen": 1.0
+    },
+    {
+      "held_out_attack": "Grayhole",
+      "supervised_recall_on_unseen": 0.3948,
+      "isolation_forest_recall_on_unseen": 0.9997
+    },
+    {
+      "held_out_attack": "TDMA",
+      "supervised_recall_on_unseen": 0.2273,
+      "isolation_forest_recall_on_unseen": 0.9373
+    }
+  ],
+  "E5b_evasion_full_feature_model": {
+    "attack_recall_clean": 0.9808,
+    "attack_recall_after_spoofing_self_reported_counters": 0.0
+  },
+  "E5c_evasion_observed_only_model": {
+    "attack_recall_clean": 0.9167,
+    "attack_recall_after_spoofing_self_reported_counters": 0.9167
+  },
+  "E6_cost_budget": [
+    {
+      "model": "RF-100",
+      "macro_f1": 0.8243,
+      "model_KB": 81499.2,
+      "us_per_record": 9.2
+    },
+    {
+      "model": "RF-10",
+      "macro_f1": 0.8208,
+      "model_KB": 8126.0,
+      "us_per_record": 0.99
+    },
+    {
+      "model": "DT-depth6",
+      "macro_f1": 0.7789,
+      "model_KB": 12.0,
+      "us_per_record": 0.24
+    }
+  ],
+  "observed_feature_importance": [
+    [
+      "Is_CH",
+      0.2878
+    ],
+    [
+      "dist_CH_To_BS",
+      0.2136
+    ],
+    [
+      "ADV_R",
+      0.1324
+    ],
+    [
+      "DATA_R",
+      0.1131
+    ],
+    [
+      "Dist_To_CH",
+      0.0628
+    ],
+    [
+      "JOIN_R",
+      0.0616
+    ],
+    [
+      "Rank",
+      0.0569
+    ],
+    [
+      "send_code",
+      0.0553
+    ],
+    [
+      "SCH_R",
+      0.0165
+    ]
+  ],
+  "experiments": [
+    {
+      "experiment": "E1 random stratified split (literature default)",
+      "n_train": 262262,
+      "n_test": 112399,
+      "accuracy": 0.996,
+      "macro_f1": 0.9734,
+      "weighted_f1": 0.996,
+      "train_s": 15.67,
+      "us_per_record": 5.07,
+      "model_KB": 38983.8,
+      "per_class_recall": {
+        "Normal": 0.9985,
+        "Blackhole": 0.9867,
+        "Flooding": 0.9819,
+        "Grayhole": 0.9801,
+        "TDMA": 0.9232
+      }
+    },
+    {
+      "experiment": "E2 temporal split (train past -> test future)",
+      "n_train": 266302,
+      "n_test": 108359,
+      "accuracy": 0.9437,
+      "macro_f1": 0.8019,
+      "weighted_f1": 0.9354,
+      "train_s": 20.68,
+      "us_per_record": 11.79,
+      "model_KB": 42202.1,
+      "per_class_recall": {
+        "Normal": 0.9999,
+        "Blackhole": 0.3154,
+        "Grayhole": 0.9682,
+        "TDMA": 0.8801
+      }
+    },
+    {
+      "experiment": "E3 node-disjoint split (unseen nodes)",
+      "n_train": 263967,
+      "n_test": 110694,
+      "accuracy": 0.9956,
+      "macro_f1": 0.9708,
+      "weighted_f1": 0.9955,
+      "train_s": 24.78,
+      "us_per_record": 8.35,
+      "model_KB": 37773.6,
+      "per_class_recall": {
+        "Normal": 0.9984,
+        "Blackhole": 0.9867,
+        "Flooding": 0.9876,
+        "Grayhole": 0.9741,
+        "TDMA": 0.9138
+      }
+    },
+    {
+      "experiment": "E5a observed columns only (self-reported dropped)",
+      "n_train": 262262,
+      "n_test": 112399,
+      "accuracy": 0.9685,
+      "macro_f1": 0.8243,
+      "weighted_f1": 0.9682,
+      "train_s": 14.25,
+      "us_per_record": 5.28,
+      "model_KB": 81499.2,
+      "per_class_recall": {
+        "Normal": 0.991,
+        "Blackhole": 0.8779,
+        "Flooding": 0.835,
+        "Grayhole": 0.5791,
+        "TDMA": 0.8769
+      }
+    }
+  ],
+  "E2b_temporal_split_observed_only": {
+    "experiment": "E2b temporal split, observed columns only (ours)",
+    "n_train": 266302,
+    "n_test": 108359,
+    "accuracy": 0.8951,
+    "macro_f1": 0.5816,
+    "weighted_f1": 0.895,
+    "train_s": 24.54,
+    "us_per_record": 12.1,
+    "model_KB": 81567.5,
+    "per_class_recall": {
+      "Normal": 0.9866,
+      "Blackhole": 0.2784,
+      "Grayhole": 0.657,
+      "TDMA": 0.8301
+    }
+  }
+}

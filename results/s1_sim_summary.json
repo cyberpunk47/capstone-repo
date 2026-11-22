@@ -1,0 +1,24 @@
+{
+  "A_no_crypto": {
+    "rows": 11446,
+    "file": "leach_prov_A_no_crypto.csv",
+    "labels": {
+      "normal": 9160,
+      "tdma": 390,
+      "grayhole": 748,
+      "blackhole": 646,
+      "flooding": 502
+    }
+  },
+  "B_with_mac": {
+    "rows": 10240,
+    "file": "leach_prov_B_with_mac.csv",
+    "labels": {
+      "normal": 8196,
+      "tdma": 439,
+      "grayhole": 601,
+      "blackhole": 564,
+      "flooding": 440
+    }
+  }
+}

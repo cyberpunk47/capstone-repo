@@ -1,0 +1,179 @@
+{
+  "what_this_measures": "Not 'did we catch him'. Instead: the largest fraction of traffic a cluster head can steal while staying below the detector's alarm threshold. The attacker's yield is capped by the threshold, so the detector's job is to make that cap small without drowning the operator in false alarms.",
+  "with_MAC": {
+    "authenticated": true,
+    "threshold_tau": 0.0752,
+    "realised_fpr": 0.01,
+    "max_theft_below_50pct_detection": 0.02,
+    "curve": [
+      {
+        "theft_rate": 0.0,
+        "detection_rate": 0.012
+      },
+      {
+        "theft_rate": 0.02,
+        "detection_rate": 0.2875
+      },
+      {
+        "theft_rate": 0.05,
+        "detection_rate": 0.8287
+      },
+      {
+        "theft_rate": 0.08,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.1,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.15,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.2,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.3,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.4,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.5,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 0.7,
+        "detection_rate": 1.0
+      },
+      {
+        "theft_rate": 1.0,
+        "detection_rate": 1.0
+      }
+    ]
+  },
+  "without_MAC": {
+    "authenticated": false,
+    "threshold_tau": 0.0,
+    "realised_fpr": 0.0,
+    "max_theft_below_50pct_detection": 0.7,
+    "curve": [
+      {
+        "theft_rate": 0.0,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.02,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.05,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.08,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.1,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.15,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.2,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.3,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.4,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.5,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 0.7,
+        "detection_rate": 0.0
+      },
+      {
+        "theft_rate": 1.0,
+        "detection_rate": 1.0
+      }
+    ]
+  },
+  "yield_vs_false_alarm_budget_WITH_MAC": [
+    {
+      "false_alarm_budget": 0.001,
+      "tau": 0.0786,
+      "max_undetected_theft": 0.03
+    },
+    {
+      "false_alarm_budget": 0.005,
+      "tau": 0.0763,
+      "max_undetected_theft": 0.03
+    },
+    {
+      "false_alarm_budget": 0.01,
+      "tau": 0.0752,
+      "max_undetected_theft": 0.03
+    },
+    {
+      "false_alarm_budget": 0.02,
+      "tau": 0.073,
+      "max_undetected_theft": 0.03
+    },
+    {
+      "false_alarm_budget": 0.05,
+      "tau": 0.0688,
+      "max_undetected_theft": 0.02
+    },
+    {
+      "false_alarm_budget": 0.1,
+      "tau": 0.064,
+      "max_undetected_theft": 0.02
+    }
+  ],
+  "yield_vs_false_alarm_budget_NO_MAC": [
+    {
+      "false_alarm_budget": 0.001,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    },
+    {
+      "false_alarm_budget": 0.005,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    },
+    {
+      "false_alarm_budget": 0.01,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    },
+    {
+      "false_alarm_budget": 0.02,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    },
+    {
+      "false_alarm_budget": 0.05,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    },
+    {
+      "false_alarm_budget": 0.1,
+      "tau": 0.0,
+      "max_undetected_theft": 0.99
+    }
+  ]
+}

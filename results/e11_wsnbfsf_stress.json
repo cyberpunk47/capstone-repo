@@ -1,0 +1,269 @@
+{
+  "file": "C:\\Users\\snipe\\Documents\\capstone\\data\\WSN-BFSF.csv",
+  "rows": 312106,
+  "column_sets": {
+    "old": 17,
+    "ours": 13,
+    "ours_no_time": 12
+  },
+  "seeds": [
+    42,
+    7
+  ],
+  "random_split": {
+    "old": {
+      "accuracy": [
+        0.9999,
+        0.9999
+      ],
+      "macro_f1": [
+        0.9995,
+        0.9996
+      ],
+      "attack_recall": [
+        0.9999,
+        1.0
+      ],
+      "false_alarm_rate": [
+        0.0,
+        0.0001
+      ],
+      "recall_blackhole": [
+        0.9994,
+        0.9997
+      ],
+      "precision_blackhole": [
+        0.9994,
+        1.0
+      ],
+      "recall_flooding": [
+        0.9999,
+        1.0
+      ],
+      "precision_flooding": [
+        0.9997,
+        0.9998
+      ],
+      "recall_forwarding": [
+        0.9991,
+        0.9991
+      ],
+      "precision_forwarding": [
+        0.9983,
+        0.9987
+      ]
+    },
+    "ours": {
+      "accuracy": [
+        0.9535,
+        0.9535
+      ],
+      "macro_f1": [
+        0.766,
+        0.7673
+      ],
+      "attack_recall": [
+        0.8059,
+        0.8063
+      ],
+      "false_alarm_rate": [
+        0.0129,
+        0.0133
+      ],
+      "recall_blackhole": [
+        0.379,
+        0.3824
+      ],
+      "precision_blackhole": [
+        0.6667,
+        0.6724
+      ],
+      "recall_flooding": [
+        0.9864,
+        0.9867
+      ],
+      "precision_flooding": [
+        0.9625,
+        0.9651
+      ],
+      "recall_forwarding": [
+        0.5501,
+        0.5684
+      ],
+      "precision_forwarding": [
+        0.7149,
+        0.7316
+      ]
+    },
+    "ours_no_time": {
+      "accuracy": [
+        0.9656,
+        0.9666
+      ],
+      "macro_f1": [
+        0.8554,
+        0.8588
+      ],
+      "attack_recall": [
+        0.8973,
+        0.8984
+      ],
+      "false_alarm_rate": [
+        0.0157,
+        0.0165
+      ],
+      "recall_blackhole": [
+        0.6609,
+        0.6717
+      ],
+      "precision_blackhole": [
+        0.6824,
+        0.6998
+      ],
+      "recall_flooding": [
+        0.9786,
+        0.979
+      ],
+      "precision_flooding": [
+        0.9767,
+        0.9789
+      ],
+      "recall_forwarding": [
+        0.7681,
+        0.769
+      ],
+      "precision_forwarding": [
+        0.8094,
+        0.8125
+      ]
+    }
+  },
+  "unseen_nodes": {
+    "old": {
+      "accuracy": [
+        0.9105,
+        0.9238
+      ],
+      "macro_f1": [
+        0.6449,
+        0.665
+      ],
+      "attack_recall": [
+        0.7669,
+        0.7724
+      ],
+      "false_alarm_rate": [
+        0.0389,
+        0.0521
+      ],
+      "recall_blackhole": [
+        0.2988,
+        0.299
+      ],
+      "precision_blackhole": [
+        0.2582,
+        0.4326
+      ],
+      "recall_flooding": [
+        0.9502,
+        0.963
+      ],
+      "precision_flooding": [
+        0.9572,
+        0.9585
+      ],
+      "recall_forwarding": [
+        0.4118,
+        0.4501
+      ],
+      "precision_forwarding": [
+        0.3385,
+        0.3831
+      ]
+    },
+    "ours": {
+      "accuracy": [
+        0.9111,
+        0.9182
+      ],
+      "macro_f1": [
+        0.5403,
+        0.5713
+      ],
+      "attack_recall": [
+        0.6797,
+        0.6996
+      ],
+      "false_alarm_rate": [
+        0.0295,
+        0.0344
+      ],
+      "recall_blackhole": [
+        0.043,
+        0.1087
+      ],
+      "precision_blackhole": [
+        0.0795,
+        0.2138
+      ],
+      "recall_flooding": [
+        0.9599,
+        0.9624
+      ],
+      "precision_flooding": [
+        0.941,
+        0.9419
+      ],
+      "recall_forwarding": [
+        0.1738,
+        0.2048
+      ],
+      "precision_forwarding": [
+        0.2362,
+        0.2688
+      ]
+    },
+    "ours_no_time": {
+      "accuracy": [
+        0.8978,
+        0.9033
+      ],
+      "macro_f1": [
+        0.5363,
+        0.5646
+      ],
+      "attack_recall": [
+        0.6834,
+        0.7066
+      ],
+      "false_alarm_rate": [
+        0.0465,
+        0.0499
+      ],
+      "recall_blackhole": [
+        0.0587,
+        0.123
+      ],
+      "precision_blackhole": [
+        0.069,
+        0.1445
+      ],
+      "recall_flooding": [
+        0.9424,
+        0.9524
+      ],
+      "precision_flooding": [
+        0.9409,
+        0.941
+      ],
+      "recall_forwarding": [
+        0.1759,
+        0.2264
+      ],
+      "precision_forwarding": [
+        0.2054,
+        0.2429
+      ]
+    }
+  }
+}

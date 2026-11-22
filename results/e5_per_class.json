@@ -1,0 +1,163 @@
+{
+  "node_id_is_a_stable_label": {
+    "ids_total": 11120,
+    "ids_with_more_than_one_class": 8351,
+    "note": "If an id carries several classes the file mixes simulation runs, so 'which node' cannot be answered at file level."
+  },
+  "A_baseline_all_features_clean": {
+    "detector": "baseline, clean",
+    "accused_rows": 10334,
+    "of_which_guilty": 10180,
+    "of_which_innocent": 154,
+    "precision": 0.9851,
+    "recall": 0.9808,
+    "f1": 0.983,
+    "false_positive_rate": 0.0015,
+    "missed_attacks": 199,
+    "correct_attack_type_among_accused": 0.9755,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9981,
+        "recall": 0.9985,
+        "support": 102020
+      },
+      "Blackhole": {
+        "precision": 0.9799,
+        "recall": 0.9867,
+        "support": 3015
+      },
+      "Flooding": {
+        "precision": 0.926,
+        "recall": 0.9819,
+        "support": 994
+      },
+      "Grayhole": {
+        "precision": 0.9819,
+        "recall": 0.9801,
+        "support": 4379
+      },
+      "TDMA": {
+        "precision": 0.9813,
+        "recall": 0.9232,
+        "support": 1991
+      }
+    }
+  },
+  "B_baseline_all_features_falsified": {
+    "detector": "baseline, falsified",
+    "accused_rows": 154,
+    "of_which_guilty": 0,
+    "of_which_innocent": 154,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0015,
+    "missed_attacks": 10379,
+    "correct_attack_type_among_accused": 0.0,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9075,
+        "recall": 0.9985,
+        "support": 102020
+      },
+      "Blackhole": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3015
+      },
+      "Flooding": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 994
+      },
+      "Grayhole": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4379
+      },
+      "TDMA": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1991
+      }
+    }
+  },
+  "C_ours_observed_only_clean": {
+    "detector": "ours, clean",
+    "accused_rows": 10436,
+    "of_which_guilty": 9514,
+    "of_which_innocent": 922,
+    "precision": 0.9117,
+    "recall": 0.9167,
+    "f1": 0.9141,
+    "false_positive_rate": 0.009,
+    "missed_attacks": 865,
+    "correct_attack_type_among_accused": 0.7435,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9915,
+        "recall": 0.991,
+        "support": 102020
+      },
+      "Blackhole": {
+        "precision": 0.6866,
+        "recall": 0.8779,
+        "support": 3015
+      },
+      "Flooding": {
+        "precision": 0.8202,
+        "recall": 0.835,
+        "support": 994
+      },
+      "Grayhole": {
+        "precision": 0.6856,
+        "recall": 0.5791,
+        "support": 4379
+      },
+      "TDMA": {
+        "precision": 0.9337,
+        "recall": 0.8769,
+        "support": 1991
+      }
+    }
+  },
+  "D_ours_observed_only_falsified": {
+    "detector": "ours, falsified",
+    "accused_rows": 10436,
+    "of_which_guilty": 9514,
+    "of_which_innocent": 922,
+    "precision": 0.9117,
+    "recall": 0.9167,
+    "f1": 0.9141,
+    "false_positive_rate": 0.009,
+    "missed_attacks": 865,
+    "correct_attack_type_among_accused": 0.7435,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9915,
+        "recall": 0.991,
+        "support": 102020
+      },
+      "Blackhole": {
+        "precision": 0.6866,
+        "recall": 0.8779,
+        "support": 3015
+      },
+      "Flooding": {
+        "precision": 0.8202,
+        "recall": 0.835,
+        "support": 994
+      },
+      "Grayhole": {
+        "precision": 0.6856,
+        "recall": 0.5791,
+        "support": 4379
+      },
+      "TDMA": {
+        "precision": 0.9337,
+        "recall": 0.8769,
+        "support": 1991
+      }
+    }
+  }
+}
