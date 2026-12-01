@@ -35,6 +35,38 @@
           0.9219
         ]
       }
+    },
+    "STD-MLP": {
+      "HON": {
+        "value": 0.9844,
+        "ci95": [
+          0.9819,
+          0.9867
+        ]
+      },
+      "LIE-R": {
+        "value": 0.5799,
+        "ci95": [
+          0.5702,
+          0.5899
+        ]
+      }
+    },
+    "OBS-MLP": {
+      "HON": {
+        "value": 0.8628,
+        "ci95": [
+          0.8557,
+          0.8693
+        ]
+      },
+      "LIE-R": {
+        "value": 0.8628,
+        "ci95": [
+          0.8557,
+          0.8693
+        ]
+      }
     }
   },
   "false_alarm_rate": {
@@ -50,6 +82,20 @@
       "ci95": [
         0.0084,
         0.0096
+      ]
+    },
+    "STD-MLP": {
+      "value": 0.0023,
+      "ci95": [
+        0.002,
+        0.0026
+      ]
+    },
+    "OBS-MLP": {
+      "value": 0.0051,
+      "ci95": [
+        0.0047,
+        0.0056
       ]
     }
   },
@@ -81,6 +127,64 @@
       "ours_caught_old_missed": 7980,
       "p_value": 0.0,
       "significant_at_0.05": true
+    }
+  },
+  "ours_vs_mlp": {
+    "STD-MLP": {
+      "HON": {
+        "difference_OBS_RF_minus_other": {
+          "value": -0.0677,
+          "ci95": [
+            -0.0727,
+            -0.0625
+          ]
+        },
+        "other_caught_ours_missed": 724,
+        "ours_caught_other_missed": 21,
+        "p_value": 3.39e-184,
+        "significant_at_0.05": true
+      },
+      "LIE-R": {
+        "difference_OBS_RF_minus_other": {
+          "value": 0.3367,
+          "ci95": [
+            0.3258,
+            0.3474
+          ]
+        },
+        "other_caught_ours_missed": 348,
+        "ours_caught_other_missed": 3843,
+        "p_value": 0.0,
+        "significant_at_0.05": true
+      }
+    },
+    "OBS-MLP": {
+      "HON": {
+        "difference_OBS_RF_minus_other": {
+          "value": 0.0539,
+          "ci95": [
+            0.0482,
+            0.0593
+          ]
+        },
+        "other_caught_ours_missed": 146,
+        "ours_caught_other_missed": 705,
+        "p_value": 1.53e-88,
+        "significant_at_0.05": true
+      },
+      "LIE-R": {
+        "difference_OBS_RF_minus_other": {
+          "value": 0.0539,
+          "ci95": [
+            0.0482,
+            0.0593
+          ]
+        },
+        "other_caught_ours_missed": 146,
+        "ours_caught_other_missed": 705,
+        "p_value": 1.53e-88,
+        "significant_at_0.05": true
+      }
     }
   }
 }

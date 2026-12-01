@@ -14,13 +14,13 @@ echo  1  Quick check (5-10 min, small sample - proves the setup works)
 echo  2  Main run (about 50 min - rewrites results\ and figures\)
 echo  3  Verify the results are genuine (about 10 min)
 echo  4  Rebuild the tables only (seconds)
-echo  5  Open FINAL_RESULTS.docx
+echo  5  Open FINAL_RESULTS.md
 echo  0  Exit
 set /p CHOICE=Choose 0-5: 
 if "%CHOICE%"=="1" %PY% run_all.py --check
 if "%CHOICE%"=="2" %PY% run_all.py
 if "%CHOICE%"=="3" %PY% run_all.py --verify
 if "%CHOICE%"=="4" %PY% code\show_results.py
-if "%CHOICE%"=="5" start "" "results\FINAL_RESULTS.docx"
+if "%CHOICE%"=="5" start "" "results\FINAL_RESULTS.md"
 if "%CHOICE%"=="0" exit /b 0
 goto menu

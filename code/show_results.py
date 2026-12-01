@@ -3,11 +3,12 @@ show_results.py - turns every results/*.json into the final comparison tables.
 
     python code/show_results.py
 
-Writes results/FINAL_RESULTS.md and results/FINAL_RESULTS.docx (Word, with the figures).
+Writes results/FINAL_RESULTS.md (Markdown: tables + figures; opens in VS Code, GitHub or any Markdown viewer).
 It trains nothing; it only reads the JSON files written by the experiments. A missing JSON
 leaves its table out. Every table says which file each number comes from.
 """
 import json
+import os
 
 from common import FIGURES, RESULTS
 
@@ -56,7 +57,7 @@ def pvalue(p):
 
 
 # ---------------------------------------------------------------------------------------------
-# the document is a list of blocks; it is written to Markdown and to Word from the same list
+# the document is a list of blocks; to_markdown() turns it into results/FINAL_RESULTS.md
 # ---------------------------------------------------------------------------------------------
 blocks = []
 
@@ -295,6 +296,27 @@ if e14:
                "OBS-RF %s." % (num(e14["false_alarm_rate"]["STD-RF"]["value"], digits=4),
                                num(e14["false_alarm_rate"]["OBS-RF"]["value"], digits=4)))
 
+if e14 and e14.get("ours_vs_mlp"):
+    rows = []
+    for other in ["STD-MLP", "OBS-MLP"]:
+        for cond, label in [("HON", "Nobody lies"), ("LIE-R", "Realistic lie")]:
+            r_other, r_ours = e14["recall"][other][cond], e14["recall"]["OBS-RF"][cond]
+            test = e14["ours_vs_mlp"][other][cond]
+            diff = test["difference_OBS_RF_minus_other"]
+            rows.append([cond, label, other, "%s (%s)" % (num(r_other["value"], digits=3), num(r_other["ci95"], digits=3)),
+                         "%s (%s)" % (num(r_ours["value"], digits=3), num(r_ours["ci95"], digits=3)),
+                         "%+.3f (%+.3f to %+.3f)" % (diff["value"], diff["ci95"][0], diff["ci95"][1]),
+                         "%d / %d" % (test["other_caught_ours_missed"], test["ours_caught_other_missed"]),
+                         pvalue(test["p_value"]), "yes" if test["significant_at_0.05"] else "no"])
+    table("T4b. Ours against the neural networks: OBS-RF vs STD-MLP and OBS-MLP, CI95 and McNemar "
+          "(DS, seed 42, same %d attack test rows) (e14)" % e14["n_attack_test_rows"],
+          ["Code", "Condition", "Neural network", "MLP REC (CI95)", "OBS-RF REC (CI95)", "OBS-RF − MLP (CI95)",
+           "Disagreements: MLP only / OBS-RF only", "p ↓", "Significant?"], rows,
+          note="Nobody lies: STD-MLP (15 columns) is significantly better than OBS-RF, as STD-RF is. The node lies: "
+               "OBS-RF is significantly better, because STD-MLP reads the faked columns. On the same 9 observed "
+               "columns OBS-RF beats OBS-MLP in both conditions, which is why the Random Forest is our main model. "
+               "OBS-MLP's two rows are identical because it never reads a self-reported column.")
+
 # ---------------------------------------------------------------------------------------------
 # T5. two algorithms: Random Forest vs neural network
 # ---------------------------------------------------------------------------------------------
@@ -440,6 +462,9 @@ bullets([
 # ---------------------------------------------------------------------------------------------
 # writers
 # ---------------------------------------------------------------------------------------------
+FIGURE_LINK = os.path.relpath(FIGURES, RESULTS).replace(os.sep, "/")   # figures folder, seen from results/
+
+
 def to_markdown():
     out = []
     for block in blocks:
@@ -457,93 +482,11 @@ def to_markdown():
             if note:
                 out += ["*%s*" % note, ""]
         elif kind == "figure":
-            out += ["![%s](../figures/%s)" % (block[2], block[1]), "", "*%s*" % block[2], ""]
+            out += ["![%s](%s/%s)" % (block[2], FIGURE_LINK, block[1]), "", "*%s*" % block[2], ""]
     return "\n".join(out)
-
-
-def to_word(path):
-    try:
-        from docx import Document
-        from docx.enum.section import WD_ORIENT
-        from docx.oxml import OxmlElement
-        from docx.oxml.ns import qn
-        from docx.shared import Cm, Pt, RGBColor
-    except ImportError:
-        print("python-docx not installed: skipped FINAL_RESULTS.docx (pip install python-docx)")
-        return
-    doc = Document()
-    section = doc.sections[0]
-    section.orientation = WD_ORIENT.LANDSCAPE
-    section.page_width, section.page_height = Cm(29.7), Cm(21.0)
-    for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
-        setattr(section, side, Cm(1.6))
-    doc.styles["Normal"].font.name = "Calibri"
-    doc.styles["Normal"].font.size = Pt(10.5)
-
-    def add_text(paragraph, text, size=None, bold_all=False):
-        parts = text.split("**")
-        for i, part in enumerate(parts):
-            if part:
-                run = paragraph.add_run(part)
-                run.bold = bold_all or (i % 2 == 1)
-                if size:
-                    run.font.size = Pt(size)
-
-    def shade(cell, colour):
-        properties = cell._tc.get_or_add_tcPr()
-        fill = OxmlElement("w:shd")
-        fill.set(qn("w:val"), "clear")
-        fill.set(qn("w:color"), "auto")
-        fill.set(qn("w:fill"), colour)
-        properties.append(fill)
-
-    for block in blocks:
-        kind = block[0]
-        if kind == "heading":
-            doc.add_heading(block[2], level=min(block[1], 3) if block[1] > 1 else 0)
-        elif kind == "para":
-            add_text(doc.add_paragraph(), block[1])
-        elif kind == "list":
-            for number, text in enumerate(block[2], 1):   # numbers written out, so each list restarts at 1
-                item = doc.add_paragraph(style="List Paragraph" if block[1] else "List Bullet")
-                add_text(item, ("%d. " % number if block[1] else "") + text)
-        elif kind == "table":
-            _, title, head, rows, note = block
-            caption = doc.add_paragraph()
-            add_text(caption, title, size=11, bold_all=True)
-            grid = doc.add_table(rows=1, cols=len(head))
-            grid.style = "Table Grid"
-            for i, text in enumerate(head):
-                cell = grid.rows[0].cells[i]
-                cell.text = ""
-                add_text(cell.paragraphs[0], text, size=9, bold_all=True)
-                shade(cell, "D9E2F3")
-            for r in rows:
-                cells = grid.add_row().cells
-                ours = "OURS" in str(r[0]) or "(ours)" in str(r[0])
-                for i, value in enumerate(r):
-                    cells[i].text = ""
-                    add_text(cells[i].paragraphs[0], str(value), size=9)
-                    if ours:
-                        shade(cells[i], "E2EFDA")
-            if note:
-                p = doc.add_paragraph()
-                run = p.add_run(note)
-                run.italic = True
-                run.font.size = Pt(9)
-                run.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
-        elif kind == "figure":
-            doc.add_picture(str(FIGURES / block[1]), width=Cm(22))
-            p = doc.add_paragraph()
-            run = p.add_run(block[2])
-            run.italic = True
-            run.font.size = Pt(9)
-    doc.save(str(path))
-    print("wrote", path)
 
 
 RESULTS.mkdir(parents=True, exist_ok=True)
 markdown = to_markdown()
 (RESULTS / "FINAL_RESULTS.md").write_text(markdown, encoding="utf-8")
 print("wrote", RESULTS / "FINAL_RESULTS.md")
-to_word(RESULTS / "FINAL_RESULTS.docx")

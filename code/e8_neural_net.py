@@ -12,7 +12,7 @@ If the neural network also falls on the lie and on unseen nodes, the problem is 
 (what the columns contain), not the algorithm. That is the point the paper makes.
 
     python code/e8_neural_net.py          Output: results/e8_neural_net.json
-To try another network, change make_model() only.
+To try another network, change make_mlp() in common.py.
 """
 import warnings
 
@@ -20,22 +20,15 @@ import numpy as np
 import pandas as pd
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.model_selection import GroupKFold, train_test_split
-from sklearn.neural_network import MLPClassifier
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 from common import (ALL_FEATURES, LABEL_COLUMN, NORMAL, OBSERVED, SEED, SEEDS, SELF_REPORTED, TEST_SIZE,
-                    WSNBFSF_FULL, WSNBFSF_IDENTITY, WSNBFSF_SUBSET, load_wsnbfsf, load_wsnds, save)
+                    WSNBFSF_FULL, WSNBFSF_IDENTITY, WSNBFSF_SUBSET, load_wsnbfsf, load_wsnds, make_mlp, save)
 
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 warnings.filterwarnings("ignore", message="invalid value encountered in sqrt")
 
 
-def make_model(seed=SEED):
-    """The only place to change the network (layers, neurons, epochs)."""
-    return make_pipeline(StandardScaler(),                     # rescale each column to mean 0, spread 1
-                         MLPClassifier(hidden_layer_sizes=(64, 32), early_stopping=True,
-                                       max_iter=120, n_iter_no_change=5, random_state=seed))
+make_model = make_mlp                      # the network recipe lives in common.py (shared with e14)
 
 
 output = {"model": "MLP (64, 32), scaled inputs, early stopping, max 120 epochs", "summary": {}}

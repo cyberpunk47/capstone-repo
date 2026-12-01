@@ -6,7 +6,8 @@ Capstone project, LPU: Yasir, Rishikesh, Fareez, Aditya.
 attacking node reports about itself. If that node lies, they miss most attacks (catch rate 0.98 → 0.16–0.21).
 Our detector (OBS-RF) reads only what *other* nodes observed, so a lie does not change it (0.92 → 0.92).
 
-**Read first:** `results/FINAL_RESULTS.docx` (or `.md`): every table, abbreviations, figures and limitations.
+**Read first:** `results/FINAL_RESULTS.md`: every table, abbreviations, figures and limitations.
+(Best viewed on the GitHub page of this repo, or in VS Code with Ctrl+Shift+V for the preview.)
 How everything flows: `figures/fig0_ingress_egress.png` and `figures/fig0_network.png`.
 
 ---
@@ -30,11 +31,18 @@ How everything flows: `figures/fig0_ingress_egress.png` and `figures/fig0_networ
    ```
    py run_all.py
    ```
-6. **Open** `results\FINAL_RESULTS.docx`.
+6. **Open** `results\FINAL_RESULTS.md` (on GitHub, or in VS Code with Ctrl+Shift+V).
 
 Or just double-click **`RUN_ME.bat`**: it does steps 3–4 and shows a menu.
 
 If `py` is not found, use `python` instead. On Linux/macOS use `python3`.
+
+**What you see while it runs:** one line per script with its time, and under it the key result, for example:
+```
+[ 1/15] e1   Lying node: does the lie fool each detector? (~4 min)... 3m 58s  OK
+        STD-RF 0.98 -> 0.16-0.21 when the node lies | OBS-RF (ours) 0.92 -> 0.92
+```
+Everything else each script prints is saved in `logs\<script>.log`. Add `--verbose` to any command to see it all on screen.
 
 | Command | What it does | Time |
 |---|---|---|
@@ -45,6 +53,7 @@ If `py` is not found, use `python` instead. On Linux/macOS use `python3`.
 | `py run_all.py --all` | main run + our own simulator (s1–s4) | ~1 h |
 | `py run_all.py e1 e14` | only the experiments you name | – |
 | `py code\show_results.py` | rebuild the tables from saved results (seconds) | <1 min |
+| add `--verbose` | show every line each script prints (normally saved in `logs\`) | – |
 
 ---
 
@@ -58,10 +67,9 @@ capstone/
   run_all.py           runs everything (check / main / verify / papers)
   data/                WSN-DS.csv, WSN-BFSF.csv (+ leach_prov_*.csv made by s1)
   code/                common.py + one script per experiment (below)
-  results/             one .json per experiment + FINAL_RESULTS.md / .docx (the tables)
+  results/             one .json per experiment + FINAL_RESULTS.md (the tables)
   figures/             fig0 (how it works), fig1, fig2
   papers/              the 10 papers we use (section 4)
-  _archive/            old files moved out of the way (nothing deleted)
 ```
 
 **Experiments** (`code/`)
@@ -93,6 +101,12 @@ capstone/
 1. **Same numbers every time.** Every random step uses a fixed seed (42, 7, 101, 123). `py run_all.py --verify`
    re-computes the key experiments from the raw CSV and prints IDENTICAL for each file.
    (A very different scikit-learn version can change the last digit; the conclusions do not change.)
+   **Checked on two computers:** the full run on our Windows PC (Python 3.15) and the original Linux run give
+   identical numbers in 12 of 14 result files. The only differences: model size in e4 (about 2 KB out of
+   39,000 KB, because Python versions save files slightly differently) and the neural network's WSN-BFSF
+   Blackhole side-check in e8 (0.47 vs 0.46, 0.29 vs 0.33; not used in any table, and neural networks are
+   known to vary slightly between computers). Every accuracy, catch rate and p-value in the tables is the same;
+   only the size and speed column of T9 changes, as expected for timings.
 2. **Not luck.** Table T4: 95% confidence ranges do not overlap, McNemar p < 0.001.
 3. **Two models, same result.** Table T5: Random Forest and a neural network (MLP) are both fooled when they read
    self-reported columns (RF 0.98 → 0.16–0.21, MLP 0.98 → 0.38–0.58) and both hold when they don't

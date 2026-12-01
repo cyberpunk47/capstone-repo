@@ -17,6 +17,9 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 # ---- folders -----------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent   # the project folder (one level above code/)
@@ -64,6 +67,14 @@ def make_rf(seed=SEED, n_trees=N_TREES, balanced=False):
     """
     return RandomForestClassifier(n_estimators=n_trees, random_state=seed, n_jobs=-1,
                                   class_weight="balanced" if balanced else None)
+
+
+def make_mlp(seed=SEED):
+    """The one neural network (MLP) recipe, used by e8 and e14: inputs rescaled (mean 0, spread 1),
+    two hidden layers of 64 and 32 units, at most 120 passes over the data, stops early when it stops improving."""
+    return make_pipeline(StandardScaler(),
+                         MLPClassifier(hidden_layer_sizes=(64, 32), early_stopping=True,
+                                       max_iter=120, n_iter_no_change=5, random_state=seed))
 
 
 def quick_sample(table, label_column):
